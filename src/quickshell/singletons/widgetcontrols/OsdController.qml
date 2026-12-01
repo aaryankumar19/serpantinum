@@ -307,6 +307,10 @@ Item {
         function display(kind: string): void {
             controller.show(kind);
         }
+
+        function displayToggle(kind: string, state: string): void {
+            controller.show(kind, state);
+        }
     }
 
     function hide() {

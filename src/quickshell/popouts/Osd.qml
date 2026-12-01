@@ -47,7 +47,7 @@ PanelWindow {
     property int briVal: OsdController.briVal
     property string stateVal: OsdController.stateVal
 
-    readonly property bool isToggleKind: kind === "capslock" || kind === "numlock" || kind === "airplane" || kind === "layout"
+    readonly property bool isToggleKind: kind === "capslock" || kind === "numlock" || kind === "airplane" || kind === "layout" || kind === "touchpad"
     readonly property bool isToggleActive: kind === "layout" || stateVal === "on" || stateVal === "true" || stateVal === "1"
 
     readonly property bool isToggleAllowed: {
@@ -81,6 +81,7 @@ PanelWindow {
             if (name !== "" && name.toUpperCase() !== layoutCode.toUpperCase()) return name;
             return I18n.t("osd.keyboard_layout", "Keyboard layout");
         }
+        if (kind === "touchpad") return "Touchpad";
         return "";
     }
 
@@ -419,6 +420,8 @@ PanelWindow {
                             return "󰀝";
                         } else if (osdWindow.kind === "layout") {
                             return "󰌌";
+                        } else if (osdWindow.kind === "touchpad") {
+                            return osdWindow.isToggleActive ? "󰟀" : "󰟂";
                         } else {
                             return osdWindow.briVal > 66 ? "󰃠" : (osdWindow.briVal > 33 ? "󰃟" : "󰃞");
                         }
@@ -591,6 +594,8 @@ PanelWindow {
                                 return "󰀝";
                             } else if (osdWindow.kind === "layout") {
                                 return "󰌌";
+                            } else if (osdWindow.kind === "touchpad") {
+                                return osdWindow.isToggleActive ? "󰟀" : "󰟂";
                             } else {
                                 return osdWindow.briVal > 66 ? "󰃠" : (osdWindow.briVal > 33 ? "󰃟" : "󰃞");
                             }

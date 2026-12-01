@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 BIN_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 if [ -z "$SERPANTINUM_DIR" ]; then
     export SERPANTINUM_DIR="$(dirname "$BIN_DIR")/src"
@@ -806,6 +811,7 @@ ALLOWED_SCRIPTS=(
     "screenshot"
     "location_manual"
     "gamma"
+    "touchpad"
 )
 
 COMMAND="$1"

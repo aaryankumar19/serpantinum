@@ -54,6 +54,10 @@
     "touchpad": {
       "title": "Touchpad & Pointer",
       "desc": "Configure cursor speed, scrolling and touchpad gestures",
+      "enabled": {
+        "title": "Enable touchpad",
+        "desc": "Turn the touchpad pointer and gesture input on or off"
+      },
       "sensitivity": {
         "title": "Cursor speed",
         "desc": "Adjust overall pointer sensitivity (-1.0 to 1.0). 0.0 is default"

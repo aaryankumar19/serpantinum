@@ -154,7 +154,8 @@
     "runningScope": "auto"
   },
   "touchpad": {
-    "sensitivity": 0.5,
+    "enabled": true,
+    "sensitivity": 1,
     "naturalScroll": true,
     "disableWhileTyping": false,
     "accelProfile": "flat"

@@ -14,6 +14,7 @@ GuideTab {
     id: touchpadTabRoot
 
     property var defaultTouchpadSettings: ({
+        "enabled": true,
         "sensitivity": 0.0,
         "naturalScroll": true,
         "disableWhileTyping": false,
@@ -29,6 +30,7 @@ GuideTab {
         return touchpadTabRoot.defaultTouchpadSettings;
     }
 
+    property bool currentEnabled: touchpadSettings && touchpadSettings.enabled !== undefined ? Boolean(touchpadSettings.enabled) : true
     property real currentSensitivity: touchpadSettings && touchpadSettings.sensitivity !== undefined ? Number(touchpadSettings.sensitivity) : 0.0
     property bool currentNaturalScroll: touchpadSettings && touchpadSettings.naturalScroll !== undefined ? Boolean(touchpadSettings.naturalScroll) : true
     property bool currentDisableWhileTyping: touchpadSettings && touchpadSettings.disableWhileTyping !== undefined ? Boolean(touchpadSettings.disableWhileTyping) : false
@@ -41,12 +43,22 @@ GuideTab {
             ? Config.getSetting("touchpad", touchpadTabRoot.defaultTouchpadSettings)
             : touchpadTabRoot.defaultTouchpadSettings;
         touchpadTabRoot.touchpadSettings = s;
+        touchpadTabRoot.currentEnabled = (s && s.enabled !== undefined) ? Boolean(s.enabled) : true;
         touchpadTabRoot.currentSensitivity = (s && s.sensitivity !== undefined) ? Number(s.sensitivity) : 0.0;
         touchpadTabRoot.currentNaturalScroll = (s && s.naturalScroll !== undefined) ? Boolean(s.naturalScroll) : true;
         touchpadTabRoot.currentDisableWhileTyping = (s && s.disableWhileTyping !== undefined) ? Boolean(s.disableWhileTyping) : false;
         touchpadTabRoot.currentAccelProfile = (s && s.accelProfile !== undefined) ? String(s.accelProfile) : "flat";
 
         getterProc.running = true;
+    }
+
+    function saveEnabled(val) {
+        touchpadTabRoot.currentEnabled = val;
+        let current = JSON.parse(JSON.stringify(touchpadTabRoot.touchpadSettings || touchpadTabRoot.defaultTouchpadSettings));
+        current.enabled = val;
+        Config.setSetting("touchpad", current);
+        touchpadTabRoot.touchpadSettings = current;
+        Quickshell.execDetached(["bash", scriptPath, "set-enabled", val ? "true" : "false"]);
     }
 
     function applyLiveSensitivity(val) {
@@ -92,12 +104,14 @@ GuideTab {
     }
 
     function resetToDefault() {
+        touchpadTabRoot.currentEnabled = true;
         touchpadTabRoot.currentSensitivity = 0.0;
         touchpadTabRoot.currentNaturalScroll = true;
         touchpadTabRoot.currentDisableWhileTyping = false;
         touchpadTabRoot.currentAccelProfile = "flat";
 
         let current = {
+            "enabled": true,
             "sensitivity": 0.0,
             "naturalScroll": true,
             "disableWhileTyping": false,
@@ -142,6 +156,9 @@ GuideTab {
                         if (typeof sens === "number" && !isNaN(sens)) {
                             touchpadTabRoot.currentSensitivity = Math.round(sens * 100) / 100;
                         }
+                        if (d.enabled !== undefined) {
+                            touchpadTabRoot.currentEnabled = Boolean(d.enabled);
+                        }
                     }
                 } catch(e) {}
             }
@@ -178,10 +195,42 @@ GuideTab {
         ColumnLayout {
             id: settingsCol
             width: parent.width
-            spacing: rootObj.s(10)
+            spacing: rootObj.s(12)
 
+            // 1. Master Touchpad Enable / Disable Blob
             SettingsBlob {
-                // 1. Cursor Speed / Pointer Sensitivity Row
+                SettingsRow {
+                    rootObj: touchpadTabRoot.rootObj
+                    settingId: "touchpad_enabled"
+                    icon: touchpadTabRoot.currentEnabled ? "󰟀" : "󰟂"
+                    title: I18n.t("guide.touchpad.enabled.title", "Enable touchpad")
+                    description: I18n.t("guide.touchpad.enabled.desc", "Enable or disable touchpad pointer and gesture input")
+                    searchKeywords: "touchpad enable disable trackpad turn on off mouse input"
+
+                    Toggle {
+                        id: enableToggle
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        checked: touchpadTabRoot.currentEnabled
+                        accentColor: ThemeBackend.mauve
+                        baseColor: ThemeBackend.surface0
+                        handleColor: ThemeBackend.crust
+                        handleOffColor: ThemeBackend.text
+                        onToggled: function(c) {
+                            touchpadTabRoot.saveEnabled(c);
+                        }
+                    }
+                }
+            }
+
+            // 2. Touchpad Configuration Parameters Blob
+            SettingsBlob {
+                opacity: touchpadTabRoot.currentEnabled ? 1.0 : 0.45
+                enabled: touchpadTabRoot.currentEnabled
+                Behavior on opacity {
+                    NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+                }
+
+                // Cursor Speed / Pointer Sensitivity Row
                 SettingsRow {
                     rootObj: touchpadTabRoot.rootObj
                     settingId: "touchpad_sensitivity"
@@ -287,7 +336,7 @@ GuideTab {
                     }
                 }
 
-                // 2. Acceleration Profile Row
+                // Acceleration Profile Row
                 SettingsRow {
                     rootObj: touchpadTabRoot.rootObj
                     settingId: "touchpad_accel_profile"
@@ -319,7 +368,7 @@ GuideTab {
                     }
                 }
 
-                // 3. Natural Scrolling Row
+                // Natural Scrolling Row
                 SettingsRow {
                     rootObj: touchpadTabRoot.rootObj
                     settingId: "touchpad_natural_scroll"
@@ -342,7 +391,7 @@ GuideTab {
                     }
                 }
 
-                // 4. Disable While Typing Row
+                // Disable While Typing Row
                 SettingsRow {
                     rootObj: touchpadTabRoot.rootObj
                     settingId: "touchpad_disable_while_typing"
@@ -365,7 +414,7 @@ GuideTab {
                     }
                 }
 
-                // 5. Reset to Default Row
+                // Reset to Default Row
                 SettingsRow {
                     rootObj: touchpadTabRoot.rootObj
                     settingId: "touchpad_reset_default"

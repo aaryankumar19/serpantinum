@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 VERBOSE=false
 
 BIN_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
@@ -219,6 +224,11 @@ if [ "$COMMAND" == "start" ]; then
     fi
 
     echo $$ > "/tmp/serpantinumd.pid"
+
+    pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null || true
+    if [ -n "$MAIN_QML" ]; then
+        pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null || true
+    fi
 
     CLEANUP_DONE=false
     LAUNCH_PID=""

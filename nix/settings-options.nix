@@ -229,6 +229,7 @@ let
   };
 
   touchpadSubmodule = freeform {
+    enabled = mkOpt types.bool "Whether the touchpad device is enabled.";
     sensitivity = mkOpt (types.either types.int types.float) "Cursor speed sensitivity in Hyprland (-1.0 to 1.0).";
     naturalScroll = mkOpt types.bool "Whether natural scrolling is enabled for touchpad.";
     disableWhileTyping = mkOpt types.bool "Whether touchpad is disabled while typing.";
