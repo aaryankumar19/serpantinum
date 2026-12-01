@@ -34,7 +34,10 @@
     "tab_emojis": "絵文字",
     "placeholder_emojis": "名前やキーワードで絵文字を検索...",
     "search_run": "{provider} で検索",
-    "search_hint": "入力して {provider} で検索"
+    "search_hint": "入力して {provider} で検索",
+    "tab_windows": "ウィンドウ",
+    "placeholder_windows": "開いているウィンドウを検索...",
+    "window_workspace": "ワークスペース {ws}"
   },
   "calendar": {
     "loading": "読み込み中...",
@@ -395,7 +398,7 @@
     "welcome": "ようこそ",
     "tagline": "あなたのために作られたデスクトップシェル",
     "you": "あなた",
-    "start_preview": "プレビューを開始"
+    "hold_to_start": "長押しして始める"
   },
   "syspanel": {
     "user": {
@@ -445,9 +448,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "壁紙をダウンロード中...",
+      "download_failed": "ダウンロードに失敗しました",
       "type_to_search": "検索キーワードを入力...",
       "search_paused": "検索を一時停止しました",
       "searching_ddg": "壁紙を検索中...",
+      "search_rate_limited": "検索のレート制限に達しました。しばらくしてから再試行してください",
+      "search_failed": "検索に失敗しました",
       "generating_thumbnails": "サムネイルを生成中...",
       "no_wallpapers_found": "壁紙が見つかりませんでした",
       "videos": "動画",
@@ -562,6 +568,7 @@
       "no_results": "見つかりませんでした"
     },
     "types": {
+      "snake": "ヘビ",
       "clock": "時計",
       "music": "音楽",
       "weather": "天気",
@@ -626,6 +633,8 @@
       "no_contributions": "コントリビューションが見つかりません"
     },
     "settings": {
+      "snakeLength": "長さ",
+      "snakeSpeed": "速度",
       "lyricsLines": "行数",
       "lyricsAlignment": "配置",
       "textContent": "テキスト",
@@ -654,6 +663,10 @@
     "usageGraph": {
       "average": "平均",
       "peak": "ピーク"
+    },
+    "user": {
+      "lock": "ロック",
+      "uptime": "稼働 · {time}"
     }
   },
   "cli": {
@@ -748,6 +761,7 @@
       "cmd_status": "デーモンサービスの実行ステータスを確認",
       "options": "オプション:",
       "opt_verbose": "詳細ログ出力を有効化",
+      "opt_vulkan": "OpenGL の代わりに Vulkan でシェルを描画",
       "opt_version": "バージョン情報を表示して終了",
       "opt_help": "このヘルプメッセージを表示して終了",
       "stopped": "Serpantinum デーモンを停止しました。",
@@ -771,7 +785,7 @@
     },
     "os": {
       "error_root": "エラー: このスクリプトを root/sudo で直接実行しないでください。一般ユーザーとして実行してください。",
-      "error_unsupported": "サポートされていないOS ({os}) です。Serpantinum は Arch Linux およびその派生ディストリビューションのみをサポートしています。",
+      "error_unsupported": "サポートされていないOS ({os}) です。Serpantinum は Arch Linux、Fedora、Void Linux、Gentoo およびそれらの派生ディストリビューションをサポートしています。",
       "error_not_found": "OSを検出できません。/etc/os-release が見つかりません。",
       "unknown_cpu": "不明なCPU",
       "unknown_gpu": "不明 / 仮想マシン",
@@ -1050,7 +1064,11 @@
       "theme_wallpapers": "壁紙",
       "general_main": "一般",
       "general_presets": "プリセット",
-      "general_weather": "天気"
+      "general_presets_personal": "個人",
+      "general_presets_community": "コミュニティ",
+      "general_weather": "天気",
+      "notifications_main": "通知",
+      "notifications_styles": "スタイル"
     },
     "launcher": {
       "position": {
@@ -1110,8 +1128,13 @@
         "desc": "受信通知に使用するサウンドを選択します"
       },
       "empty_graphic": {
-        "title": "空のアニメーション",
-        "desc": "通知がないときに通知センターに眠っている猫のアニメーションを表示します"
+        "title": "画像を表示",
+        "desc": "通知センターが空のときに画像を表示します",
+        "custom": {
+          "title": "カスタム画像",
+          "desc": "空の通知センターに表示する画像を選択します",
+          "reset": "デフォルトを使用"
+        }
       },
       "right_click_close": {
         "title": "右クリックで閉じる",
@@ -1135,7 +1158,47 @@
       },
       "timeout_never": "なし",
       "test": "テスト通知",
-      "test_desc": "これはテスト通知です"
+      "test_desc": "これはテスト通知です",
+      "style": {
+        "classic": "クラシック",
+        "material": "マテリアル",
+        "christmas": "クリスマス",
+        "preview_summary": "新着メッセージ",
+        "preview_body": "今日あとでコーヒーでもどう？",
+        "default": {
+          "title": "通常の通知",
+          "desc": "通常のアプリ通知の見た目を選択します"
+        },
+        "screenshot": {
+          "title": "スクリーンショットの通知",
+          "desc": "保存したスクリーンショットの通知の見た目を選択します"
+        },
+        "weather": {
+          "title": "天気の通知",
+          "desc": "天気の警報と予報の見た目を選択します"
+        },
+        "battery": {
+          "title": "バッテリーの通知",
+          "desc": "バッテリー警告の見た目を選択します"
+        },
+        "update": {
+          "title": "アップデートの通知",
+          "desc": "Serpantinum のアップデート通知の見た目を選択します"
+        },
+        "preview_weather_summary": "まもなく強い雨",
+        "preview_weather_body": "約 20 分後に雨が降り始めます",
+        "preview_battery_summary": "バッテリー残量低下",
+        "preview_battery_body": "残り 15%",
+        "preview_update_summary": "アップデートがあります",
+        "preview_update_body": "Serpantinum の新しいバージョンの準備ができました",
+        "tab": {
+          "default": "通常",
+          "screenshot": "スクリーンショット",
+          "weather": "天気",
+          "battery": "バッテリー",
+          "update": "アップデート"
+        }
+      }
     },
     "idle": {
       "enabled": {
@@ -1238,6 +1301,10 @@
         "title": "クイックアクション",
         "desc": "フローティングクイックアクションオーバーレイを有効にします"
       },
+      "daily_ping": {
+        "title": "デイリーping",
+        "desc": "アクティブユーザー数を数えるため、1日1回空のリクエストを送信します。データは一切含まれません"
+      },
       "location": {
         "title": "位置情報",
         "desc": "日の出・日の入りの自動スケジュールと天気のための位置情報を設定します",
@@ -1269,7 +1336,7 @@
       "presets": {
         "save": {
           "title": "現在の設定を保存",
-          "desc": "すべての設定、ウィジェット、壁紙をプリセットとして保存",
+          "desc": "すべての設定、ウィジェット、壁紙、ロック画面をプリセットとして保存",
           "button": "プリセットを保存"
         },
         "empty": "プリセットはまだありません。現在の設定を保存して作成しましょう",
@@ -1290,6 +1357,38 @@
           "desc": "JSON ファイルからプリセットを追加します。プリセットのエクスポートボタンで共有用のコピーを保存できます",
           "picker": "プリセットファイルを選択",
           "title": "プリセットのインポートとエクスポート"
+        },
+        "system": {
+          "christmas": "クリスマス"
+        },
+        "share": {
+          "done": "プリセットをエクスポートしました",
+          "saved": "{path} に保存しました",
+          "failed": "プリセットをエクスポートできませんでした",
+          "button": "共有"
+        },
+        "community": {
+          "installed": "インストール済み",
+          "installed_empty": "インストール済みのコミュニティプリセットはまだありません",
+          "browse_button": "プリセットを見る",
+          "by": "作者: {author}",
+          "downloads": "{count} 回ダウンロード",
+          "installing": "インストール中",
+          "loading": "読み込み中",
+          "offline": "プリセットストアに接続できません。接続を確認してください",
+          "notfound": "このプリセットは存在しなくなりました",
+          "error": "プリセットストアがエラーを返しました",
+          "verify_failed": "ダウンロードしたファイルの検証に失敗しました",
+          "install_failed": "プリセットをインストールできませんでした",
+          "install": {
+            "title": "このプリセットをインストールしますか?",
+            "button": "インストール",
+            "apply": "インストールして適用",
+            "applying": "プリセットを適用中"
+          },
+          "from_file": "ファイルから",
+          "file_invalid": "このファイルは有効なプリセットではありません",
+          "file_toolarge": "このプリセットファイルは大きすぎます"
         }
       }
     },
@@ -1371,10 +1470,51 @@
           "custom": "カスタム",
           "follows_hint": "壁紙に従います",
           "none": "背景が選択されていません"
+        },
+        "intro": {
+          "mode": {
+            "title": "ロックアニメーション",
+            "random": "ランダム",
+            "custom": "カスタム",
+            "desc_random": "画面をロックするたびにランダムなアニメーションを使用します",
+            "desc_custom": "選択したアニメーションからランダムに選びます。プレビューをクリックして追加・削除します"
+          },
+          "wave": {
+            "name": "ウェーブ"
+          },
+          "christmas": {
+            "name": "クリスマスの吹雪"
+          },
+          "shatter": {
+            "name": "粉砕"
+          },
+          "curl": {
+            "name": "ページめくり"
+          },
+          "burn": {
+            "name": "残り火"
+          },
+          "drop": {
+            "name": "水滴"
+          },
+          "flip": {
+            "name": "タイルフリップ"
+          },
+          "glitch": {
+            "name": "グリッチメルト"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "背景のぼかし",
+          "desc": "ロック画面の背景をぼかす強さ"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "アクセントカラー",
+        "desc": "このモジュールで使うテーマカラーを選択します"
+      },
       "modules": {
         "vis": "ビジュアライザー",
         "actions": "アクション",
@@ -1385,10 +1525,14 @@
               "numbers": "数字",
               "pacman": "パックマン",
               "morph": "モーフ",
-              "trace": "トレース"
+              "trace": "トレース",
+              "christmas": "クリスマス",
+              "christmas_2": "クリスマスギフト"
             },
             "morph": "表情豊かに変形するシェイプ",
-            "trace": "パルスが走る接続ノード"
+            "trace": "パルスが走る接続ノード",
+            "christmas": "光るクリスマス電球のガーランド",
+            "christmas_2": "アクティブなワークスペースで開くラッピングされたギフト"
           },
           "name": "ワークスペース"
         },
@@ -1407,8 +1551,11 @@
             "name": {
               "classic": "クラシック",
               "material": "マテリアル",
-              "badge": "ドットマトリクス"
-            }
+              "badge": "ドットマトリクス",
+              "pill": "ピル",
+              "christmas": "クリスマス"
+            },
+            "christmas": "ヒイラギと雪が舞うお祝い時計"
           }
         },
         "info": "録画/タイマー",
@@ -1535,8 +1682,10 @@
           "circle": "シンプルな進捗リング",
           "name": {
             "wave": "ウェーブ",
-            "circle": "サークル"
-          }
+            "circle": "サークル",
+            "christmas": "クリスマス"
+          },
+          "christmas": "キャンディケイン進捗のオーナメントリング"
         },
         "items": {
           "title": "統計",
@@ -1563,12 +1712,14 @@
             "classic": "クラシック",
             "minimal": "ミニマル",
             "text": "テキスト",
-            "button": "ボタン"
+            "button": "ボタン",
+            "christmas": "クリスマス"
           },
           "classic": "グラデーション波形塗りのピル型",
           "minimal": "iOS/Android風カプセル型",
           "text": "背景なしのシンプルなテキストとアイコン",
-          "button": "背景付きのインタラクティブなピル型ボタン"
+          "button": "背景付きのインタラクティブなピル型ボタン",
+          "christmas": "雪帽子付きキャンディケイン電池"
         }
       },
       "wifi": {
@@ -1585,10 +1736,12 @@
           "desc": "ネットワークモジュールの外観を選択します",
           "name": {
             "button": "ボタン",
-            "text": "テキスト"
+            "text": "テキスト",
+            "christmas": "クリスマス"
           },
           "button": "背景付きのインタラクティブなボタンピル",
-          "text": "背景なしのシンプルなテキストとアイコン"
+          "text": "背景なしのシンプルなテキストとアイコン",
+          "christmas": "雪帽子とヒイラギのお祝いピル"
         }
       },
       "bt": {
@@ -1605,10 +1758,12 @@
           "desc": "Bluetoothモジュールの外観を選択します",
           "name": {
             "button": "ボタン",
-            "text": "テキスト"
+            "text": "テキスト",
+            "christmas": "クリスマス"
           },
           "button": "背景付きのインタラクティブなボタンピル",
-          "text": "背景なしのシンプルなテキストとアイコン"
+          "text": "背景なしのシンプルなテキストとアイコン",
+          "christmas": "雪帽子とヒイラギのお祝いピル"
         }
       },
       "vol": {
@@ -1625,10 +1780,12 @@
           "desc": "音量モジュールの外観を選択します",
           "name": {
             "button": "ボタン",
-            "text": "テキスト"
+            "text": "テキスト",
+            "christmas": "クリスマス"
           },
           "button": "背景付きのインタラクティブなボタンピル",
-          "text": "背景なしのシンプルなテキストとアイコン"
+          "text": "背景なしのシンプルなテキストとアイコン",
+          "christmas": "雪帽子とヒイラギのお祝いピル"
         }
       },
       "kb": {
@@ -1641,10 +1798,12 @@
           "desc": "キーボードモジュールの外観を選択します",
           "name": {
             "button": "ボタン",
-            "text": "テキスト"
+            "text": "テキスト",
+            "christmas": "クリスマス"
           },
           "button": "背景付きのインタラクティブなボタンピル",
-          "text": "背景なしのシンプルなテキストとアイコン"
+          "text": "背景なしのシンプルなテキストとアイコン",
+          "christmas": "雪帽子とヒイラギのお祝いピル"
         }
       },
       "media": {
@@ -1679,14 +1838,12 @@
           "desc": "メディアモジュールの外観を選択します",
           "name": {
             "classic": "クラシック",
-            "ambient": "アンビエント"
+            "ambient": "アンビエント",
+            "christmas": "クリスマス"
           },
           "classic": "シンプルな背景にアルバムサムネイル",
-          "ambient": "コントロールの背後にぼかしたアルバムアート"
-        },
-        "art_background": {
-          "title": "背景にアートを表示",
-          "desc": "コントロールの背後をぼかしたアルバムアートで埋めます"
+          "ambient": "コントロールの背後にぼかしたアルバムアート",
+          "christmas": "ガーランドと降る雪の雪景色プレーヤー"
         }
       },
       "thickness": {
@@ -1710,10 +1867,42 @@
           "desc": "メニューモジュールの外観を選択します",
           "name": {
             "button": "ボタン",
-            "icon": "アイコン"
+            "icon": "アイコン",
+            "christmas": "クリスマス"
           },
           "button": "背景付きのインタラクティブなアイコンボタン",
-          "icon": "背景なしのすっきりしたアイコン"
+          "icon": "背景なしのすっきりしたアイコン",
+          "christmas": "サンタ帽付きのオーナメントボタン"
+        }
+      },
+      "weather": {
+        "style": {
+          "title": "天気のスタイル",
+          "desc": "天気モジュールの見た目を選択",
+          "name": {
+            "default": "デフォルト",
+            "christmas": "クリスマス"
+          },
+          "default": "天気アイコンと現在の気温",
+          "christmas": "雪が舞いサンタ帽をかぶった凍える気温"
+        },
+        "show_icon": {
+          "title": "アイコンを表示",
+          "desc": "気温の横に天気アイコンを表示"
+        }
+      },
+      "tray": {
+        "style": {
+          "title": "トレイのスタイル",
+          "desc": "システムトレイの見た目を選択",
+          "name": {
+            "default": "デフォルト",
+            "christmas": "クリスマス",
+            "halloween": "ハロウィン"
+          },
+          "default": "シンプルなトレイアイコン",
+          "christmas": "アプリごとに専用の飾りが付きます",
+          "halloween": "カボチャやコウモリ、クモ、オバケがアプリに住みつきます"
         }
       }
     },
@@ -1730,7 +1919,8 @@
       "colors": {
         "title": "カラーテーマ",
         "desc": "事前定義されたカラーパレットプリセットを選択するか、独自のカスタムテーマを作成します。",
-        "search": "テーマを検索..."
+        "search": "テーマを検索...",
+        "create": "作成"
       },
       "wallpaper": {
         "title": "壁紙ディレクトリ",
@@ -1738,6 +1928,14 @@
         "select_dir": "ディレクトリを選択...",
         "select_wallpaper": "壁紙を選択",
         "select": "壁紙",
+        "carousel": {
+          "title": "壁紙カルーセル",
+          "desc": "フォルダーからランダムな壁紙を定期的に表示し、すべて表示し終えるまで重複しません",
+          "interval": {
+            "title": "切り替え間隔",
+            "desc": "壁紙を切り替える間隔（秒）。10秒から1週間まで"
+          }
+        },
         "transition": {
           "mode": {
             "title": "トランジション",
@@ -1817,6 +2015,19 @@
             "bottom_left": "左下から",
             "bottom_right": "右下から"
           }
+        },
+        "search_provider": {
+          "title": "壁紙の検索プロバイダー",
+          "desc": "壁紙ピッカーがオンラインで壁紙を検索する場所",
+          "ddg": "DuckDuckGo",
+          "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "ピッカーのスタイル",
+          "desc": "壁紙ピッカーでの壁紙の並べ方",
+          "classic": "クラシック",
+          "grid": "グリッド",
+          "gallery": "ギャラリー"
         }
       },
       "element_opacity": {
@@ -1830,6 +2041,10 @@
           "blur": "ぼかし",
           "liquid": "リキッドグラス"
         }
+      },
+      "christmas_decorations": {
+        "title": "クリスマスの飾り付けを有効にする",
+        "desc": "ネットワークポップアップ、ダッシュボード、システムパネルなどのシェルウィンドウを季節の飾りで彩ります"
       },
       "apps": {
         "loading": "インストール済みのアプリを検索中...",
@@ -1874,6 +2089,13 @@
         "light": "ライト",
         "dark": "ダーク",
         "fixed": "選択中のカラーテーマで固定されています。モードを切り替えるには Matugen を選択してください"
+      },
+      "community_banner": {
+        "title": "コミュニティプリセットを試す",
+        "desc": "他のユーザーが作ったテーマを見つけて、ワンクリックでインストール",
+        "open": "設定で開く",
+        "website": "ウェブサイトを開く",
+        "new": "新機能"
       }
     },
     "file_picker": {
@@ -1889,7 +2111,8 @@
         "music": "ミュージック",
         "documents": "ドキュメント"
       },
-      "done": "完了"
+      "done": "完了",
+      "default": "デフォルト"
     },
     "font_picker": {
       "title": "フォントを選択",
@@ -2169,6 +2392,10 @@
       "background": {
         "title": "アプリの背面に背景を描画",
         "desc": "アプリアイコンの背面にドックパネルを表示"
+      },
+      "icons_only": {
+        "title": "アイコンのみ",
+        "desc": "各アプリの背後のボックスを隠し、アイコンだけを表示します"
       }
     },
     "lyrics_picker": {
@@ -2434,5 +2661,17 @@
   },
   "osd": {
     "keyboard_layout": "キーボード配列"
+  },
+  "whatsnew": {
+    "title": "新機能",
+    "exit": "終了",
+    "notes": {
+      "wallpaper_picker": "壁紙ピッカーの新しいスタイル：グリッドとギャラリー",
+      "user_widget": "すりガラスのフレームを備えたユーザーウィジェットの新しい Material バリアント",
+      "theme_presets": "プレビューカードとテーマエディターの作成ボタンを備えた、刷新されたテーマプリセット",
+      "community_presets": "テーマタブのコミュニティプリセット：ワンクリックで適用、いいねで絞り込み、人気のタグを閲覧",
+      "preset_display": "プリセットページに、どのディスプレイ向けに作られたかが表示されます",
+      "christmas_bars": "クリスマス装飾がオンの間、バーのスタイルがクリスマス版に切り替わります"
+    }
   }
 }
